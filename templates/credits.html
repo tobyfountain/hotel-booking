@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Credits
+{% endblock %}
+
+{% block main %}
+<div class="container py-5 text-left">
+    <h1>Credits</h1>
+<h5>This application has been created for the Final Project of CS50X</h5>
+    <div class="mt-4">
+        <p>This was a project for <a href="https://cs50.harvard.edu/x/2024/">CS50X</a>, a course run by HarvardX.</p>
+        <h4>Layouts</h4>
+            <p>The front end uses <a href="https://getbootstrap.com/">Bootstrap</a> for the underlying formatting.</p>
+            <p>On top of this, the <a href="https://bootswatch.com/lux/">Lux</a> theme from <a href="https://bootswatch.com/">Bootswatch</a> was used.</p>
+        <h4>Icons</h4>
+            <p>The favicon was generated using <a href="https://favicon.io">Favicon.io</a>.</p>
+        <h4>Technologies</h4>
+            <p>The application is run on <a href="https://flask.palletsprojects.com/en/3.0.x/">Flask.</a></p>
+            <p>Templating is done with <a href="https://jinja.palletsprojects.com/en/3.1.x/">Jinja.</a></p>
+            <p>A <a href="https://www.sqlite.org/">SQLite</a> database is used for data storage.</p>
+        <h4>Python Libraries</h4>
+            <p>Password security uses the <a href="https://werkzeug.palletsprojects.com/en/">Werkzeug library.</a></p>
+            <p>The <a href="https://cs50.readthedocs.io/libraries/cs50/python/">CS50 SQL library</a> is used for manipulating the SQLite database.</p>
+        <h4>APIs</h4>
+            <p>Live weather for Hong Kong is pulled from the <a href="https://pypi.org/project/python-weather/">Python Weather </a>API and displayed on the front page.</p>
+        <h4>Development Tools</h4>
+            <p>The project was written using <a href="https://code.visualstudio.com/">Visual Studio Code</a>.</p>
+            <p>Code was refined using <a href="https://chatgpt.com/">ChatGPT</a> and <a href="https://cs50.ai">CS50.ai</a>.</p>
+            <p>The SQLite database was managed during development using the <a href="https://sqlitebrowser.org/">DB Browser for SQLite</a> app.</p>
+            <p>Databases were visualised using <a href="https://dbdiagram.io/">dbdiagram</a>.</p>
+            <p>The project was kept on track using <a href="https://www.atlassian.com/software/jira/">Jira</a>.</p>
+            <p>Required software packages were installed using <a href="https://brew.sh/">Homebrew</a>.</p>
+        <h4>Branding and imagery</h4>
+            <p>Grand-Regis is not a real hotel. I have used imagery from the following hotels to make the application appear realistic.</p>
+            <ul>The Ritz Carlton Hong Kong - Imagery</ul>
+            <ul>Regent Hotel Hong Kong - Imagery</ul>
+            <ul>St Regis Hotel Hong Kong - Imagery</ul>
+            <ul>Westin Hotel London - Imagery</ul>
+    </div>      
+</div>
+{% endblock %}

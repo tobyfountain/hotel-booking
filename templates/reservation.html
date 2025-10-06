@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Reservation
+{% endblock %}
+
+{% block main %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-6 col-12 mb-4">
+            <form action="/reservation" method="post" id="reservation-form">
+                <div class="mb-3">
+                    <label for="checkIn" class="form-label">Check-In Date</label>
+                    <input type="date" class="form-control" id="checkIn" name="checkIn" required>
+                </div>
+                <div class="mb-3">
+                    <label for="checkOut" class="form-label">Check-Out Date</label>
+                    <input type="date" class="form-control" id="checkOut" name="checkOut" required>
+                </div>
+                <div class="mb-3">
+                    <label for="suiteType" class="form-label">Suite Type</label>
+                    <select class="form-select" id="suiteType" name="suiteType" required>
+                        <option value="">Choose...</option>
+                        <option value="Executive Suite">Executive Suite</option>
+                        <option value="Premier Suite">Premier Suite</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Search Availability</button>
+            </form>
+        </div>
+        <div class="col-lg-6 col-12" id="results">
+            <!-- Results will be displayed here -->
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for date validation -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const checkInInput = document.getElementById('checkIn');
+        const checkOutInput = document.getElementById('checkOut');
+
+        // Set the minimum check-in date to today
+        const today = new Date().toISOString().split('T')[0];
+        checkInInput.setAttribute('min', today);
+
+        checkInInput.addEventListener('change', function() {
+            const checkInDate = new Date(this.value);
+            const checkOutDate = new Date(checkOutInput.value);
+
+            // Set the minimum check-out date to one day after the selected check-in date
+            if (checkInDate) {
+                const minCheckOutDate = new Date(checkInDate);
+                minCheckOutDate.setDate(minCheckOutDate.getDate() + 1);
+                checkOutInput.setAttribute('min', minCheckOutDate.toISOString().split('T')[0]);
+            }
+
+            // If the check-out date is before the check-in date, clear the check-out date
+            if (checkOutDate <= checkInDate) {
+                checkOutInput.value = '';
+            }
+        });
+
+        checkOutInput.addEventListener('change', function() {
+            const checkInDate = new Date(checkInInput.value);
+            const checkOutDate = new Date(this.value);
+
+            // Ensure the check-out date is after the check-in date
+            if (checkOutDate <= checkInDate) {
+                alert('Check-out date must be after check-in date.');
+                this.value = '';
+            }
+        });
+    });
+</script>
+{% endblock %}
