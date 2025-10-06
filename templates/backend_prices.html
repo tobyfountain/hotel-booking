@@ -1,0 +1,39 @@
+{% extends "backend_layout.html" %}
+
+{% block title %}
+    Occupancy
+{% endblock %}
+
+{% block main %}
+
+<main class="col-md-9 ml-sm-auto col-lg-10 px-4">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Current Prices</h1>
+    </div>
+    <div class="container mt-5">
+        <form method="POST">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nightly Rate</th>
+                        <th>Current Rate</th>
+                        <th>Modify Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for price in prices %}
+                    <tr>
+                        <td>{{ SUITE_TYPE_MAPPING.get(price['type'], price['type']).title() }}</td>  <!-- Convert to Title Case -->
+                        <td>£{{ price['price'] }}</td>
+                        <td>
+                            <input type="number" step="0.01" name="{{ price['id'] }}" class="form-control" value="{{ price['price'] }}">
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <button type="submit" class="btn btn-primary">Update Prices</button>
+        </form>
+    </div>
+</main>
+{% endblock %}

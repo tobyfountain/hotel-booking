@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block main %}
+<div class="background-image-page">
+    <div class="container">
+        <div class="row">
+            <!-- Empty columns for the left and middle parts -->
+            <div class="col-md-8"></div>
+            <!-- Right-hand column -->
+            <div class="col-md-4">
+                <div class="right-hand-column">
+                    <p>Current Temperature: {{ passthrough }}&deg;</p>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-left">
+            <div class="col-md-8">
+                <div class="content text-left">
+                    <h1>Welcome to the Grand-Regis</h1>
+                    <p>Experience the epitome of luxury in the heart of Hong Kong. At the Grand-Regis, each moment is crafted to offer you an exceptional experience, from our beautifully designed suites with breathtaking views to our world-class dining.</p>
+                    <p>The Grand-Regis blends timeless sophistication with modern luxury, offering a calming sanctuary for the discerning traveller.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

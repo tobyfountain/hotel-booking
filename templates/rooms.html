@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Rooms
+{% endblock %}
+
+{% block main %}
+<div class="container my-5">
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2>Executive Suites</h2>
+            <p>Experience refined luxury in our Executive Suites, featuring a spacious living area and breathtaking city views. Each one bedroom suite comes with double bathrooms, separate lounge and office area.</p>
+            <div id="carouselSection1" class="carousel slide carousel-fade" data-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="static/img/suites_exec_1.jpg" class="d-block w-100" alt="Executive lounge">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="static/img/suites_exec_2.jpg" class="d-block w-100" alt="Executive bathroom">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="static/img/suites_exec_3.jpg" class="d-block w-100" alt="Executive bedroom">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="static/img/suites_exec_4.jpg" class="d-block w-100" alt="Executive bathroom">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <h2>Premier Suites</h2>
+            <p>Find unparalleled relaxation with the ultimate in comfort and style in our Premier Suites, with sweeping views of the harbour. Two bedroom suites, with large lounge areas and separate dining areas.</p>
+            <div id="carouselSection2" class="carousel slide carousel-fade" data-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="static/img/suites_prem_1.jpg" class="d-block w-100" alt="Premier bedroom">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="static/img/suites_prem_2.jpg" class="d-block w-100" alt="Premier lounge">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="static/img/suites_prem_3.jpg" class="d-block w-100" alt="Premier bathroom">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="static/img/suites_prem_4.jpg" class="d-block w-100" alt="Premier dining room">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Bootstrap JS, Popper.js, and jQuery -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js" integrity="sha384-CL0+FmWYKdxhxKJo8vF2d7AXmAgz3fE6Abg8KBeUvbxUemXpiW57NW3GjdP4hGV4" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTICcpSM9Ec9Em3Qe8jN4pOvpzZmI4MhD6TJTsv4CGqihsZnDY" crossorigin="anonymous"></script>
+
+<script>
+    // Initialize the carousels
+    $(document).ready(function(){
+        $('#carouselSection1').carousel({
+            interval: 4000,
+            ride: 'carousel'
+        });
+        $('#carouselSection2').carousel({
+            interval: 4000,
+            ride: 'carousel'
+        });
+    });
+</script>
+
+{% endblock %}

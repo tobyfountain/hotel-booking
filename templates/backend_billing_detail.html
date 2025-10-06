@@ -1,0 +1,62 @@
+{% extends "backend_layout.html" %}
+
+{% block title %}
+    Billing Details
+{% endblock %}
+
+{% block main %}
+<main class="col-md-9 ml-sm-auto col-lg-10 px-4">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Billing Details for Reservation #{{ reservation['reservation_id'] }}</h1>
+    </div>
+    <div class="container mt-5">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">Invoice</h3>
+            </div>
+            <div class="card-body">
+                <p><strong>Guest Name:</strong> {{ reservation['guest_name'] }}</p>
+                <p><strong>Check-In Date:</strong> {{ reservation['check_in_date'] }}</p>
+                <p><strong>Check-Out Date:</strong> {{ reservation['check_out_date'] }}</p>
+                <p><strong>Nights Stayed:</strong> {{ nights }}</p>
+                <p><strong>Room Type:</strong> {{ reservation['type'].title() }}</p>
+                
+                <table class="table table-bordered mt-3">
+                    <tbody>
+                        <tr>
+                            <td>Nightly Rate</td>
+                            <td class="text-right">£{{ nightly_rate }}</td> 
+                        </tr>
+                        <tr>
+                            <td>Tourist Tax per Night</td>
+                            <td class="text-right">£{{ tourist_tax }}</td> 
+                        </tr>
+                        <tr>
+                            <td>Total Room Cost</td>
+                            <td class="text-right">£{{ total_room_cost }}</td> 
+                        </tr>
+                        <tr>
+                            <td>Total Tourist Tax</td>
+                            <td class="text-right">£{{ total_tourist_tax }}</td> 
+                        </tr>
+                        <tr>
+                            <td><strong>Total Cost</strong></td>
+                            <td class="text-right"><strong>£{{ total_cost }}</strong></td> 
+                        </tr>
+                    </tbody>
+                </table>
+                {% if reservation['paid'] == "no" %}
+                <form method="POST" action="{{ url_for('mark_as_paid', reservation_id=reservation['reservation_id']) }}">
+                    <input type="hidden" name="total_cost" value="{{ total_cost }}">
+                    <button type="submit" class="btn btn-primary">Mark as paid</button>
+                </form>
+                {% else %}
+                <p class="text-success"><strong>Reservation paid</strong></p>
+                {% endif %}
+                <!-- Back Button -->
+                <a href="{{ url_for('backend_billing_initial') }}" class="btn btn-secondary mt-3">Back</a>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

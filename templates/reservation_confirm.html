@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Reservation
+{% endblock %}
+
+{% block main %}
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Reservation Details</h5>
+                        <p><strong>Check-in Date:</strong> {{ check_in_date }}</p>
+                        <p><strong>Check-out Date:</strong> {{ check_out_date }}</p>
+                        <p><strong>Suite Selected:</strong> {{ suite_selected }}</p>
+
+                        <table class="table table-bordered mt-4">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Suite Nightly Rate</td>
+                                    <td>£{{ nightly_rate }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Tourist Tax Daily Rate</td>
+                                    <td>£{{ tourist_tax_rate }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Suite Total</td>
+                                    <td>£{{ suite_total }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Tourist Tax Total</td>
+                                    <td>£{{ tourist_tax_total }}</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Stay Total</b></td>
+                                    <td><strong>£{{ stay_total }}</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <form action="/reservation_confirm" method="post" id="reservation_confirm">
+                        <button type="submit" class="btn btn-primary">Confirm reservation</button>
+                    </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+{% endblock %}

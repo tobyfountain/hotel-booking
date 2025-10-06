@@ -1,0 +1,69 @@
+{% extends "backend_layout.html" %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block main %}
+
+<main class="col-md-9 ml-sm-auto col-lg-10 px-4">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Dashboard</h1>
+    </div>
+
+    <!-- Main content -->
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card mb-4">
+                <div class="card-header"><b>Today's check-ins</b></div>
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Room Number</th>
+                                <th>Guest Name</th>
+                                <th>Check Out Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for guest in check_in_today %}
+                                <tr>
+                                    <td>{{ guest.number }}</td>
+                                    <td>{{ guest.guest_name }}</td>
+                                    <td>{{ guest.check_out_date }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card mb-4">
+                <div class="card-header"><b>Today's check-outs</b></div>
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Room Number</th>
+                                <th>Guest Name</th>
+                                <th>Check Out Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for guest in check_out_today %}
+                                <tr>
+                                    <td>{{ guest.number }}</td>
+                                    <td>{{ guest.guest_name }}</td>
+                                    <td>{{ guest.check_out_date }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% endblock %}
