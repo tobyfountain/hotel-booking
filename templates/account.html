@@ -30,9 +30,13 @@
                             <td>{{ reservation.check_out }}</td>
                             <td>{{ reservation.room_type }}</td>
                             <td>
-                                <form action="{{ url_for('cancel_reservation', reservation_id=reservation.id) }}" method="post">
-                                    <button type="submit" class="btn btn-danger">Cancel</button>
-                                </form>
+                                {% if reservation.can_cancel %}
+                                    <form action="{{ url_for('cancel_reservation', reservation_id=reservation.id) }}" method="post">
+                                        <button type="submit" class="btn btn-danger">Cancel</button>
+                                    </form>
+                                {% else %}
+                                    <span class="text-muted">Completed stay</span>
+                                {% endif %}
                             </td>
                         </tr>
                     {% endfor %}

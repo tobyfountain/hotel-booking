@@ -69,28 +69,45 @@ def index():
 def account():
     
     # Select reservations for current user from database. Save in dictionary. 
-    rows = db.execute("SELECT reservations.reservation_id, reservations.check_in_date, reservations.check_out_date, rooms.type FROM reservations JOIN rooms ON reservations.room_id = rooms.room_id WHERE reservations.user_id = ? ORDER BY reservations.check_in_date", session["user_id"])
+    rows = db.execute(
+        """
+        SELECT reservations.reservation_id,
+               reservations.check_in_date,
+               reservations.check_out_date,
+               rooms.type
+        FROM reservations
+        JOIN rooms ON reservations.room_id = rooms.room_id
+        WHERE reservations.user_id = ?
+        ORDER BY reservations.check_in_date
+        """,
+        session["user_id"],
+    )
 
     # Create a list to store reservation details
     reservations = []
-
+    
+    # Save todays date as a variable to allow checking if reservation can be cancelled
+    today = date.today()
+    
     # Reverse the mapping for lookup
     reverse_suite_type_mapping = {v: k for k, v in SUITE_TYPE_MAPPING.items()}
 
     # Loop through each row
     for row in rows:
-        check_in = datetime.strptime(row["check_in_date"], '%Y-%m-%d').strftime('%d %B %Y')
-        check_out = datetime.strptime(row["check_out_date"], '%Y-%m-%d').strftime('%d %B %Y')
-        room_type = row["type"]
-        room_type_final = reverse_suite_type_mapping.get(room_type, room_type)
+        check_in_date = datetime.strptime(row["check_in_date"], "%Y-%m-%d").date()
+        check_out_date = datetime.strptime(row["check_out_date"], "%Y-%m-%d").date()
+        room_type_final = reverse_suite_type_mapping.get(row["type"], row["type"])
 
-        # Append the reservation details to the list
-        reservations.append({
-            "id": row["reservation_id"],
-            "check_in": check_in,
-            "check_out": check_out,
-            "room_type": room_type_final
-        })
+        # Append the reservation details to the list. Can_cancel is used to validate whether or not to display a cancel button
+        reservations.append(
+            {
+                "id": row["reservation_id"],
+                "check_in": check_in_date.strftime("%d %B %Y"),
+                "check_out": check_out_date.strftime("%d %B %Y"),
+                "room_type": room_type_final,
+                "can_cancel": check_in_date > today,
+            }
+        )
 
     # Look up first name and surname
     name_dict = db.execute("SELECT first_name, surname FROM users WHERE id = ?", session["user_id"])
@@ -98,8 +115,12 @@ def account():
     surname = name_dict[0]["surname"]
 
     # Pass the reservations list to the template
-    return render_template("account.html", first_name=first_name, surname=surname, reservations=reservations)
-
+    return render_template(
+        "account.html",
+        first_name=first_name,
+        surname=surname,
+        reservations=reservations,
+    )
 
 @app.route("/about")
 def about():
@@ -293,16 +314,37 @@ def backend_reservations():
 @app.route("/cancel/<int:reservation_id>", methods=["POST"])
 @login_required
 def cancel_reservation(reservation_id):
+    
     # Check if the reservation belongs to the current user
-    reservation = db.execute("SELECT * FROM reservations WHERE reservation_id = ? AND user_id = ?", reservation_id, session["user_id"])
+    reservation = db.execute(
+        "SELECT * FROM reservations WHERE reservation_id = ? AND user_id = ?",
+        reservation_id,
+        session["user_id"],
+    )
 
-    if reservation:
-        # Delete the reservation from the database
-        db.execute("DELETE FROM reservations WHERE reservation_id = ?", reservation_id)
-        flash("Reservation cancelled successfully", "success")
-    else:
+    # Error message flashed to user if no reservation found when they try to cancel
+    if not reservation:
         flash("Reservation not found or unauthorized", "danger")
+        return redirect(url_for("account"))
 
+    # Logic to check that reservation check in date is in the future
+    try:
+        check_in_date = datetime.strptime(
+            reservation[0]["check_in_date"], "%Y-%m-%d"
+        ).date()
+    # Error handling - flash warning to user
+    except (TypeError, ValueError):
+        flash("Reservation not found or unauthorized", "danger")
+        return redirect(url_for("account"))
+
+    # Prevent user from cancelling past reservations
+    if check_in_date <= date.today():
+        flash("Past reservations cannot be cancelled", "danger")
+        return redirect(url_for("account"))
+
+    # Delete valid (future) reservation from the database
+    db.execute("DELETE FROM reservations WHERE reservation_id = ?", reservation_id)
+    flash("Reservation cancelled successfully", "success")
     return redirect(url_for("account"))
 
 
